@@ -5,10 +5,10 @@ Core Data是一个你用来管理你的应用程序中模型层对象的框架�
 
 Core Data一般能减少你为支持模型层所写的50%到70%的代码量。这基本上是因为下面所述的性质使得你不必去补充、测试或者优化：
 
-Change tracking and built-in management of undo and redo beyond basic text editing.
-Maintenance of change propagation, including maintaining the consistency of relationships among objects.
-Lazy loading of objects, partially materialized futures (faulting), and copy-on-write data sharing to reduce overhead.
-Automatic validation of property values. Managed objects extend the standard key-value coding validation methods to ensure that individual values lie within acceptable ranges, so that combinations of values make sense.
+* 改变了跟踪和内置的撤销和恢复管理，超越基本的文本编辑。
+* 维护变化的传递，包括保持对象之间关系的一致性。
+* 延迟加载对象，限制对象图的大小，并且写时拷贝数据共享以减少开销。
+* 自动验证属性值。Managed objects extend the standard key-value coding validation methods to ensure that individual values lie within acceptable ranges, so that combinations of values make sense.
 Schema migration tools that simplify schema changes and allow you to perform efficient in-place schema migration.
 Optional integration with the application’s controller layer to support user interface synchronization.
 Grouping, filtering, and organizing data in memory and in the user interface.
