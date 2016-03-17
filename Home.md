@@ -17,7 +17,5 @@ Core Data一般能减少你为支持模型层所写的50%到70%的代码量。�
 * 版本跟踪和乐观锁支持自动解决multiwriter冲突。
 * 与OS X和IOS工具链的有效集成。
 
-> 
-NOTE
-
-This document uses an employees database-style example for expediency and clarity. It represents a rich but easily understood problem domain. However, the Core Data framework is not restricted to database-style applications, nor is there an expectation of client-server behavior. The framework is equally as useful as the basis of a vector graphics application such as Sketch or a presentation application such as Keynote.
+>备注
+>为了方便和清晰，这篇文档使用了一个员工数据库风格实例。它代表了一个丰富但容易理解的问题域。然而，Core Data框架并不局限于数据库风格的应用，也不会表现出客户端-服务器行为。该框架和类似Sketch的矢量图形应用程序，或类似Keynote的演示文稿应用程序的基础同样有用。
