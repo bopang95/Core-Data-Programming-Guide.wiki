@@ -1,4 +1,4 @@
 ### Creating a Managed Object Model
-Much of Core Data’s functionality depends on the schema you create to describe your application’s entities, their properties, and the relationships between them. Core Data uses a schema called a managed object model — an instance of NSManagedObjectModel. In general, the richer the model, the better Core Data is able to support your application.
+大部分Core Data的功能取决于你用来描述你的应用程序的实体，它们的属性，以及它们之间的关系所创建的架构。Core Data使用的架构称作受管理对象模型，一个NSManagedObjectModel类的实例。一般来说，模型越丰富，Core Data越能支持你的应用。
 
-A managed object model allows Core Data to map from records in a persistent store to managed objects that you use in your application. The model is a collection of entity description objects (instances of NSEntityDescription). An entity description describes an entity (which you can think of as a table in a database) in terms of its name, the name of the class used to represent the entity in your application, and what properties (attributes and relationships) it has
+一个受管理对象模型可以将Core Data映射到一个持久化存储中的记录，以管理你在应用程序中使用的对象。该模型是一个集实体描述对象的集合（NSEntityDescription的实例）。一个实体描述根据它的名字描述一个实体（类似于数据库中的一张表），这个类的名字用来表示你的应用程序中的实体，以及它拥有的属性（属性和关系）。
