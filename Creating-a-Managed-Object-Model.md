@@ -3,17 +3,32 @@
 
 一个受管理对象模型可以将Core Data映射到一个持久化存储中的记录，以管理你在应用程序中使用的对象。该模型是一个集实体描述对象的集合（NSEntityDescription的实例）。一个实体描述根据它的名字描述一个实体（类似于数据库中的一张表），这个类的名字用来表示你的应用程序中的实体，以及它拥有的属性（属性和关系）。
 
-#### 创建一个实体和它的属性
+####创建一个实体和它的属性
 当你在Xcode中开始一个新项目，并且打开模板选择对话框时，选中使用Core Data复选框。模板将会自动创建一个Core Data模型的源文件。源文件将有.xcdatamodeld拓展名。在导航区中选择该文件以显示Core Data模型编辑器。
 #####创建一个实体
-1. Click Add Entity.
-A new untitled entity will appear in the Entities list in the navigator area.
-2. Select the new untitled entity.
-3. In the Entity pane of the Data Model inspector, enter the name of the entity, and press Return.
-#####To create attributes and relationships for the entity
-1. With the new entity selected, click the plus(+) sign at the bottom of the appropriate section.
-A new untitled attribute or relationship (generically referred to as properties) is added under the Attributes or Relationships section of the editor area.
-2. Select the new untitled property.
-The property settings are displayed in the Relationships or Attributes pane of the Data Model inspector.
-3. Give the property a name and press Return.
-The attribute or relationship information appears in the editor area.
+1. 点击添加一个实体。一个新的未命名的实体将出现在导航区的实体列表中。
+2. 选中这个新的未命名的实体。
+3. 在数据模型检查器的实体一栏中，命名后回车确认。
+#####为这个实体创建属性和关系
+1. 选中一个新实体，在底部合适的区域点击加号（+）图标。一个新的未命名的属性或关系（一般称为属性）被添加到属性或关系的编辑区域。
+2. 选中新的未命名属性。可以在数据模型检查器的关系和属性栏中看到属性设置。
+3. 命名属性并回车确认。编辑区域中此时会显示属性和关系信息。
+
+图2-2展示了一个员工实体，属性信息有：出生日期，姓名，和入职日期。
+
+**图 2-1**Xcode数据模型编辑器中的员工实体
+
+
+
+pictures
+
+
+
+
+
+
+现在你已经创建了一个实体模型，但你还没有任何数据。当启动应用程序时再创建数据。在你的应用里，这些实体将作为创建管理对象的基础（NSManagedObject实例）。
+
+####定义一个实体
+现在你已命名好实体，并且将在数据模型检查器的实体栏中定义它。
+**图 2-2**在数据模型检查器中的实体栏
