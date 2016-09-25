@@ -17,14 +17,14 @@
 图2-2展示了一个员工实体，属性信息有：出生日期，姓名，和入职日期。
 
 **图 2-1**Xcode数据模型编辑器中的员工实体
-![](http://i13.tietuku.cn/493cceeafca8ed6a.png)
+![](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/CoreData/Art/Model_Editor_2x.png)
 现在你已经创建了一个实体模型，但你还没有任何数据。当启动应用程序时再创建数据。在你的应用里，这些实体将作为创建管理对象的基础（NSManagedObject实例）。
 
 ####定义一个实体
 现在你已命名好实体，并且将在数据模型检查器的实体栏中定义它。
 **图 2-2**在数据模型检查器中的实体栏
 
-![](http://i13.tietuku.cn/57c1c8900e9538f9.png)
+![](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/CoreData/Art/Entity_Inspector_2x.png)
 
 #####实体名和类名
 注意实体名和类名（NSManagedObject的子类）是不一样。数据模型中的实体结构不需要去匹配类层次结构。图 2-2 展示了一个Objective-C语言下的类命名方式，带有MO后缀。一个实体名和一个类名是必须的。
@@ -42,3 +42,42 @@
 > NOTE
 
 > 在SQLite持久存储时要小心实体继承。继承自另一个实体的所有实体都存在于SQLite的同一个表中。这个因素在SQLite持久存储的设计时会导致性能低下。
+
+**图 2-3实体继承图 
+![](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/CoreData/Art/Entity_Inheritence_2_2x.png)
+
+####定义属性和关系
+
+一个实体的特性是它的属性和关系，包括它继承的属性（如果它有的话）。在其他功能中，每个属性都有一个名称和一个类型。属性名称不能和任何 NSObject 的 NSManagedObject的无参方法一样。例如，你不能将一个属性的命名为“说明”（见 NSPropertyDescription)。 
+
+Transient属性是你定义好的模型的一部分，但并不会被保存而作为实体数据。Core Data会跟踪您对Transient属性的更改，因此它们被用于记录撤消操作。你可以任意地使用它们，包括计算值和导出值。 
+
+> NOTE
+
+> 如果采用非模型化的信息去撤消一个对Transient属性的修改，Core Data不会用旧值去调用你的set存取方法-它仅更新快照信息。
+
+**图 2-4数据模型检查器的属性区域 
+![](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/CoreData/Art/Attribute_Inspector_2x.png)
+
+#####属性
+
+要定义一个属性，请在核心数据模型编辑器中选择它，并在核心数据模型检查器的属性栏中指定值。Core Data支持多种类型，如字符串、日期、整数（对应NSDate和NSNumber NSString）。 
+
+您可以指定一个属性是可选的，也就是说，它不需要有一个值。然而一般你尽量不要这样做，特别是对数值时。通常，你可以使用一个带有默认值的强制属性得到更好的结果。这是因为SQL语句的比较很特殊，不像Objective-C中的nil。在数据库中的NULL不等价于0，搜索0这个值时将不匹配NULL。此外，数据库中的NULL不等于空字符串或空数据块。 
+
+#####关系和获取属性
+
+要定义一个关系，先在核心数据模型编辑器中选择它，并在数据模型检查器的关系栏中指定值。 
+
+**图 2-5数据模型检查器中的关系 
+![](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/CoreData/Art/Relationship_Inspector_2x.png)
+
+核心数据支持一对一和一对多关系，和获取属性。获取属性一般表示弱的、单向的关系。在雇员和部门例子中，一个部门获取的属性可能是“最近雇的员工”（反向则不成立）。 
+
+类型字段定义关系是一对一类型关系还是一对多类型关系。关系在一个时间朝向一个方向。若要创建一个多对多的关系，则需创建两个一对多的关系，然后设置为互逆。 
+
+目标字段定义在代码中访问关系时返回的一个或多个对象。如果一对一的关系被定义为单一的对象（或空，如果关系可以是可选的）将返回。如果关系是一对多的，那么将返回一组空值。 
+
+逆字段定义了另一半的关系。因为每一个关系都从一个方向定义，这个域将连接2个关系形成一个完整的双向关系。 
+
+在Creating Managed Object Relationships一节里，会更详细地描述关系。 
