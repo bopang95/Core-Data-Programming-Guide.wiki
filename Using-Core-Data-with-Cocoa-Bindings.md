@@ -75,7 +75,9 @@ let predicate = NSPredicate(format: "ANY employees.firstName like 'Matt*'", argu
 ``` 
 // does not work
 ANY employees.firstName like '$value*'
+``` 
 谓词编程指南中描述了这一原因，在谓词格式中的引用可以防止变量替换发生。相反，在搜索领域的谓词绑定时，你必须先替换任何通配符，如下例： 
+``` 
 NSString *value = @"Matt";
 NSString *wildcardedString = [NSString stringWithFormat:@"%@*", value];
 [[NSPredicate predicateWithFormat:@"ANY employees.firstName like %@", wildcardedString];
@@ -84,4 +86,7 @@ SWIFT
 let value = "Matt"
 let wildcardedString = "\(value)*"
 let predicate = NSPredicate(format: "ANY employees.firstName like %@", wildcardedString)
+``` 
 你必须写一些代码作为补充来支持通配符匹配。 
+>注
+>你可能会发现搜索领域谓词绑定过滤结果不符合通配符。这是由于在NSArrayController有个bug。解决方法是创建NSArrayController的子类并重写arrangeObjects:方法–简单地调用父类的实现。
