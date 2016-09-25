@@ -57,11 +57,11 @@ myManagedObjectContext = nil
 考虑一个应用程序中，你有一个Person实体，有属性FirstName和LastName，一个缓存transient源属性fullName。（实际上一个fullName属性不可能被缓存，但这个例子很容易理解。）。假设fullName在一个自定义的awakeFromFetch方法中计算和缓存。
 
 一个员工，叫“Sarit Smith”，在持久存储中，并在两个管理对象上下文被编辑：
-	在上下文一中，相应的实例的firstName改为“Fiona”，这导致缓存更新为“Fiona Smith”，保存。
-	在持久存储，员工现在叫“Fiona Smith”。
-	在上下文二，相应的实例的lastName改为“Jones”，导致fullName缓存更新为“Sarit Jones”。
-	对象是以mergeChanges标志为YES来刷新的，从存储中获取“Fiona Smith”。刷新对象时的更新如下：
-	firstName没在刷新之前改变，刷新导致它去持久存储中找到新值，为“Fiona”。lastName在刷新之前改变；所以它为修正值“Jones”。
-	transient值，即fullName，也在刷新之前改变。也改为刷新之前。刷新之后为“Sarit Jones”。然而，正确值应该是“Fiona Jones”。
+
+* 在上下文一中，相应的实例的firstName改为“Fiona”，这导致缓存更新为“Fiona Smith”，保存。在持久存储，员工现在叫“Fiona Smith”。
+
+* 在上下文二，相应的实例的lastName改为“Jones”，导致fullName缓存更新为“Sarit Jones”。	对象是以mergeChanges标志为YES来刷新的，从存储中获取“Fiona Smith”。刷新对象时的更新如下：
+	* firstName没在刷新之前改变，刷新导致它去持久存储中找到新值，为“Fiona”。lastName在刷新之前改变；所以它为修正值“Jones”。
+	* transient值，即fullName，也在刷新之前改变。也改为刷新之前。刷新之后为“Sarit Jones”。然而，正确值应该是“Fiona Jones”。
 
 实例表明，因为prerefresh值在awakeFromFetch后应用，你不能用awakeFromFetch确保transient值在刷新后被正确更新（不然你的值很可能被覆盖）。在这种情况下，最好的解决办法是使用一个额外的实例变量，去标注一个刷新已经发生，并且transient值应重新计算。
