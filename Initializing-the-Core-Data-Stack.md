@@ -81,3 +81,16 @@ class DataController: NSObject {
 #### NSManagedObjectModel
 NSManagedObjectModel实例描述了数据将由核心数据堆栈的访问。在创建核心数据栈的过程中，NSManagedObjectModel（通常称为母类）被加载到内存。上面的示例代码在一个已知文件名（在本例中是DataModel.momd）的主程序包解决NSURL。一旦NSManagedObjectModel对象初始化完毕，NSPersistentStoreCoordinator对象就构建好了。 
 
+#### NSPersistentStoreCoordinator
+NSPersistentStoreCoordinator是的数据栈的核心。它负责实例化模型中定义的实体，并从NSPersistentStore中找到已定义的实体。持久存储一般在磁盘或内存。由NSPersistentStoreCoordinator去协调超过一个持久性存储取决于应用程序的结构，它是可实现的，但极少见。 
+
+尽管NSManagedObjectModel定义数据的结构，NSPersistentStoreCoordinator实现了持久存储的对象，并将这些对象传给发出请求的NSManagedObjectContext。NSPersistentStoreCoordinator也检查数据是否和NSManagedObjectModel中定义的一致。
+
+#### NSManagedObjectContext
+受管理对象上下文（nNSManagedObjectContext）是你的应用程序将与之互动最多的对象，因此，它暴露在你的应用程序的某部分。把它想象为一个智能平板。当你从一个持久化存储中取出对象时，你会把临时副本带到平板上，在那里构出一个对象图（或一个对象图的集合）。你可以随意修改这些对象。只要你不提交这些更改，那在持久存储中就保持不变。 
+
+所有受管理对象必须注册一个受管理对象上下文。你使用上下文来向对象图中添加对象，然后从对象图中移除对象。上下文跟踪您所做的更改，无论是单个对象的属性和对象之间的关系。通过跟踪更改，上下文可以为您提供撤消和重做支持。它还确保如果你改变了对象之间的关系，对象图的完整性仍能得到保持。 
+
+如果您选择保存您所做的更改，上下文确保您的对象处于有效状态。如果是的话，这些更改被写入持久存储，新的记录将被添加到您创建的对象中，并记录被删除的对象。 
+
+没有Core Data，你必须自己写方法去支持归档和解档数据，保存对象，并与撤消管理器互动以支持撤消。在Core Data框架中，大部分功能都已提供给你，主要是通过受管理对象上下文（managed object context）。 
