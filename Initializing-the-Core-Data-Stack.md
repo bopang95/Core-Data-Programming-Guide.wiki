@@ -8,7 +8,7 @@
 @property (strong) NSManagedObjectContext *managedObjectContext;
 - (void)initializeCoreData;
 @end
-```
+
 @implementation MyDataController
  
 - (id)init
@@ -75,4 +75,9 @@ class DataController: NSObject {
         }
     }
 }
-`
+```
+这个例子创建了一个控制器对象，用于表示应用程序的持久层。该控制器采用默认的init初始化。作为这个init调用的一部分，initializeCoreData 方法被调用，并进而创建核心数据栈。 
+
+#### NSManagedObjectModel
+NSManagedObjectModel实例描述了数据将由核心数据堆栈的访问。在创建核心数据栈的过程中，NSManagedObjectModel（通常称为母类）被加载到内存。上面的示例代码在一个已知文件名（在本例中是DataModel.momd）的主程序包解决NSURL。一旦NSManagedObjectModel对象初始化完毕，NSPersistentStoreCoordinator对象就构建好了。 
+
