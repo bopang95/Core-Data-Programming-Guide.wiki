@@ -3,7 +3,8 @@
 在访问应用程序数据之前，要先将核心数据栈初始化。堆栈的初始化过程会准备用来请求的核心数据和数据的创建。下面是一个创建核心数据栈的例子。 
 
 **Listing 3-1核心数据栈创建示例 
-`@interface MyDataController : NSObject
+`
+@interface MyDataController : NSObject
 @property (strong) NSManagedObjectContext *managedObjectContext;
 - (void)initializeCoreData;
 @end
@@ -73,4 +74,5 @@ class DataController: NSObject {
             }
         }
     }
-}`
+}
+`
