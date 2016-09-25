@@ -8,7 +8,8 @@
 @property (strong) NSManagedObjectContext *managedObjectContext;
 - (void)initializeCoreData;
 @end
- 
+`
+`
 @implementation MyDataController
  
 - (id)init
